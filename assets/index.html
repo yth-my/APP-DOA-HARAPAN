@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Doa dan Harapan</title>
+<style>
+@font-face{font-family:"Amiri Quran";src:url("AmiriQuran.ttf") format("truetype");font-display:swap}
+:root{--bg:#f7f4ec;--card:#fffdf7;--text:#21312a;--muted:#6b7a70;--accent:#0d5c46;--accent2:#b8860b;--border:#e2dccb;--bar:#0d5c46;--bartext:#fff}
+body.dark{--bg:#121a17;--card:#1c2622;--text:#e8e4d8;--muted:#9db0a4;--accent:#3fae8a;--accent2:#d9a441;--border:#2e3d36;--bar:#0a3d2f;--bartext:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);padding-bottom:76px}
+header{position:sticky;top:0;background:var(--bar);color:var(--bartext);padding:14px 16px;z-index:5;display:flex;align-items:center;gap:10px}
+header h1{font-size:17px;margin:0;flex:1;line-height:1.25}
+header button{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:10px;padding:8px 12px;font-size:15px}
+main{padding:14px;max-width:760px;margin:0 auto}
+input[type=search],input[type=number],select{width:100%;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--card);color:var(--text);font-size:16px;margin:4px 0 10px}
+.card{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;margin:0 0 10px;color:var(--text);font-size:17px;cursor:pointer}
+.card b{display:block;font-size:16px}
+.card span{color:var(--muted);font-size:14px}
+.card.continue{border:2px solid var(--accent2)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:12px;padding:11px 16px;font-size:15px;cursor:pointer}
+.btn.ghost{background:var(--card);color:var(--text);border:1px solid var(--border)}
+.btn:disabled{opacity:.4}
+.arabic{direction:rtl;text-align:right;font-family:"Amiri Quran","LPMQ Isep Misbah","Noto Naskh Arabic",serif;line-height:2.1;white-space:pre-wrap;word-break:break-word;padding:6px 2px}
+.trans{color:var(--muted);line-height:1.6;white-space:pre-wrap;border-right:3px solid var(--accent2);padding:2px 10px 2px 2px;margin:2px 0 14px;font-size:14px}
+.note{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--muted);font-size:14px;line-height:1.6;margin:14px 0}
+h2.title{font-size:17px;line-height:1.35;margin:6px 0 2px}
+.sub{color:var(--muted);font-size:14px;margin-bottom:8px}
+#bottombar{position:fixed;left:0;right:0;bottom:0;background:var(--bar);display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));z-index:6}
+#bottombar button{flex:1;background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:12px;padding:12px 6px;font-size:15px}
+#bottombar button:disabled{opacity:.35}
+label{font-size:14px;color:var(--muted);display:block;margin-top:8px}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px}
+td,th{border-bottom:1px solid var(--border);padding:8px 6px;text-align:left;vertical-align:top}
+.result{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;margin-top:14px;line-height:1.65}
+.big{font-size:20px;font-weight:700;color:var(--accent)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+small{color:var(--muted);line-height:1.55;display:block}
+.toast{position:fixed;bottom:92px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9}
+.toast.show{opacity:.95}
+</style></head><body>
+<header><h1 id="headTitle">Doa dan Harapan</h1><button id="themeBtn" aria-label="Mode gelap/terang">🌙</button></header>
+<main id="app">Memuat…</main>
+<nav id="bottombar"></nav>
+<div class="toast" id="toast"></div>
+<script src="data.js"></script><script>
+"use strict";
+const GROUPS=["Al-Barzanji","Basyairul Khoirot","Fasholatan","Fiqih Praktis","Istighotsah Ahad Legi","Istighotsah Musabbi'at","Kalkulator Syariah","Khulashoh","Kitab Al-Hikam","Sholawat Muabbad","Ziarah"];
+let DATA=[], view={name:"menu"}, fontSize=+(localStorage.getItem("fontSize")||36), showTrans=false;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const rp=n=>"Rp"+Math.round(n).toLocaleString("id-ID");
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1800);}
+function applyTheme(){const d=localStorage.getItem("theme")==="dark";document.body.classList.toggle("dark",d);$("themeBtn").textContent=d?"☀️":"🌙";}
+$("themeBtn").onclick=()=>{localStorage.setItem("theme",document.body.classList.contains("dark")?"light":"dark");applyTheme();};
+applyTheme();
+const byGroup=g=>DATA.filter(s=>s.groupName===g).sort((a,b)=>a.sortOrder-b.sortOrder);
+function bar(buttons){$("bottombar").innerHTML=buttons.map((b,i)=>`<button data-i="${i}" ${b.disabled?"disabled":""}>${esc(b.label)}</button>`).join("");
+ [...$("bottombar").children].forEach((el,i)=>el.onclick=buttons[i].fn);}
+function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/['’`]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();}
+const SYN={jama:"jamak",qosor:"qashar",qasar:"qashar",tolaal:"thalaal",tholaal:"thalaal",badru:"badru",istighotshah:"istighotsah",istighosah:"istighotsah",sholawat:"shalawat",solawat:"shalawat",doa:"doa",ziaroh:"ziarah",jiyaroh:"ziarah",barjanji:"barzanji",berzanji:"barzanji",hikam:"hikam",fasolatan:"fasholatan",pasolatan:"fasholatan",muabad:"muabbad",musabiat:"musabbiat",khoirot:"khoirot",basyairul:"basyairul"};
+function searchKey(s){return norm(s).split(" ").map(w=>SYN[w]||w).join(" ");}
+function renderMenu(){
+ view={name:"menu"};$("headTitle").textContent="Doa dan Harapan";window.scrollTo(0,0);
+ const last=DATA.find(s=>String(s.id)===localStorage.getItem("lastReadId"));
+ let h=`<input type="search" id="q" placeholder="Cari bacaan… mis. jama qosor, tolaal badru">`;
+ if(last)h+=`<button class="card continue" onclick="openSection('${last.id}')"><b>▶ Lanjutkan membaca</b><span>${esc(last.groupName)} — ${esc(last.title)}</span></button>`;
+ h+='<div id="results"></div><div id="menuCards">';
+ for(const g of GROUPS){
+   if(g==="Kalkulator Syariah"){h+=`<button class="card" onclick="renderCalcMenu()"><b>Kalkulator Syariah</b><span>Zakat &amp; Waris/Faraid</span></button>`;continue;}
+   const n=byGroup(g).length;
+   h+=`<button class="card" onclick="renderGroupIdx(${GROUPS.indexOf(g)})"><b>${esc(g)}</b><span>${n} bagian</span></button>`;
+ }
+ h+="</div>";
+ $("app").innerHTML=h;bar([]);
+ $("q").oninput=e=>{
+   const q=searchKey(e.target.value);
+   if(q.length<2){$("results").innerHTML="";$("menuCards").style.display="";return;}
+   const words=q.split(" ");
+   const hits=DATA.filter(s=>{let extra="";if(/mahallul/i.test(s.title))extra=" thalaal badru tolaal badru ya nabi salam";
+     const k=searchKey(s.groupName+" "+s.title+" "+s.translation)+extra;return words.every(w=>k.includes(w));}).slice(0,40);
+   $("menuCards").style.display="none";
+   $("results").innerHTML=hits.length?hits.map(s=>`<button class="card" onclick="openSection('${s.id}')"><b>${esc(s.title)}</b><span>${esc(s.groupName)}</span></button>`).join(""):'<p class="sub">Tidak ditemukan.</p>';
+ };
+}
+function renderGroupIdx(i){renderGroup(GROUPS[i]);}
+function renderGroup(g){
+ view={name:"group",group:g};$("headTitle").textContent=g;window.scrollTo(0,0);
+ const secs=byGroup(g);
+ $("app").innerHTML=secs.map((s,i)=>`<button class="card" onclick="openSection('${s.id}')"><b>${i+1}. ${esc(s.title)}</b></button>`).join("");
+ bar([{label:"‹ Menu utama",fn:renderMenu}]);
+}
+function openSection(id){
+ const s=DATA.find(x=>String(x.id)===String(id));if(!s)return;
+ view={name:"section",group:s.groupName,id:s.id};showTrans=false;
+ localStorage.setItem("lastReadId",String(s.id));
+ $("headTitle").textContent=s.groupName;window.scrollTo(0,0);
+ const secs=byGroup(s.groupName),idx=secs.findIndex(x=>x.id===s.id);
+ const ar=s.arabic.split(/\n\s*\n/),tr=s.translation.split(/\n\s*\n/);
+ let h=`<h2 class="title">${esc(s.title)}</h2><div class="sub">${esc(s.groupName)} · ${idx+1} dari ${secs.length}</div>
+ <div class="row"><button class="btn ghost" onclick="chgFont(-4)">A−</button><button class="btn ghost" onclick="chgFont(4)">A+</button>
+ <span class="sub" id="fontLbl" style="align-self:center">${fontSize}px</span>
+ <button class="btn" onclick="toggleTrans()" id="transBtn">Tampilkan terjemahan</button>
+ <button class="btn ghost" onclick="copySection('${s.id}')">Salin teks</button></div>`;
+ ar.forEach((p,i)=>{h+=`<div class="arabic" style="font-size:${fontSize}px">${esc(p)}</div>`;
+   if(tr[i])h+=`<div class="trans" style="display:none">${esc(tr[i])}</div>`;});
+ if(s.note&&s.note.trim())h+=`<div class="note"><b>Catatan:</b> ${esc(s.note)}</div>`;
+ $("app").innerHTML=h;
+ bar([{label:"‹ Kembali",fn:()=>renderGroup(s.groupName)},
+      {label:"‹ Sebelumnya",disabled:idx===0,fn:()=>openSection(secs[idx-1].id)},
+      {label:"Berikutnya ›",disabled:idx===secs.length-1,fn:()=>openSection(secs[idx+1].id)}]);
+}
+function chgFont(d){fontSize=Math.min(64,Math.max(28,fontSize+d));localStorage.setItem("fontSize",fontSize);
+ document.querySelectorAll(".arabic").forEach(e=>e.style.fontSize=fontSize+"px");const l=$("fontLbl");if(l)l.textContent=fontSize+"px";}
+function toggleTrans(){showTrans=!showTrans;document.querySelectorAll(".trans").forEach(e=>e.style.display=showTrans?"":"none");
+ $("transBtn").textContent=showTrans?"Sembunyikan terjemahan":"Tampilkan terjemahan";}
+function copySection(id){const s=DATA.find(x=>String(x.id)===String(id));
+ const text=s.title+"\n\n"+s.arabic+"\n\nTerjemahan:\n"+s.translation;
+ if(window.AndroidBridge&&AndroidBridge.copyText){AndroidBridge.copyText(text);toast("Teks tersalin");}
+ else if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>toast("Teks tersalin"));}
+ else toast("Salin tidak tersedia");}
+window.handleBack=function(){
+ if(view.name==="section"){renderGroup(view.group);return true;}
+ if(view.name==="group"||view.name==="calc"||view.name==="calcMenu"){renderMenu();return true;}
+ return false;
+};
+/* ---------- Kalkulator ---------- */
+function renderCalcMenu(){view={name:"calcMenu"};$("headTitle").textContent="Kalkulator Syariah";window.scrollTo(0,0);
+ $("app").innerHTML=`<button class="card" onclick="renderZakat()"><b>Kalkulator Zakat</b><span>Mal, penghasilan, perdagangan, pertanian, peternakan, fitrah, rikaz</span></button>
+ <button class="card" onclick="renderFaraid()"><b>Kalkulator Waris / Faraid</b><span>Pembagian waris mazhab Syafi'i</span></button>
+ <div class="note">Hasil kalkulator adalah perhitungan bantu. Untuk kasus nyata, konfirmasikan kepada ulama, KUA, atau pengadilan agama setempat.</div>`;
+ bar([{label:"‹ Menu utama",fn:renderMenu}]);}
+const ASNAF="8 asnaf penerima zakat (QS At-Taubah 60): fakir, miskin, amil, muallaf, riqab (memerdekakan budak), gharim (berutang), fi sabilillah, dan ibnu sabil.";
+function num(id){return parseFloat(String($(id)?.value||"0").replace(/[^\d.,-]/g,"").replace(/\./g,"").replace(",","."))||0;}
+function renderZakat(){view={name:"calc"};$("headTitle").textContent="Kalkulator Zakat";window.scrollTo(0,0);
+ $("app").innerHTML=`
+ <label>Jenis zakat</label><select id="zType" onchange="zFields()">
+ <option value="mal">Zakat mal (emas, perak, uang, tabungan)</option>
+ <option value="profesi">Zakat penghasilan / profesi</option>
+ <option value="dagang">Zakat perdagangan</option>
+ <option value="tani">Zakat pertanian</option>
+ <option value="ternak">Zakat peternakan</option>
+ <option value="fitrah">Zakat fitrah</option>
+ <option value="rikaz">Rikaz (harta temuan)</option></select>
+ <div class="grid2"><div><label>Harga emas per gram (Rp)</label><input type="number" id="goldPrice" value="1500000"></div>
+ <div><label>Harga beras per kg (Rp)</label><input type="number" id="ricePrice" value="15000"></div></div>
+ <div id="zBody"></div>
+ <button class="btn" onclick="calcZakat()">Hitung zakat</button>
+ <div id="zOut"></div><div class="note">${ASNAF}</div>`;
+ bar([{label:"‹ Kembali",fn:renderCalcMenu}]);zFields();}
+function zFields(){const t=$("zType").value;let h="";
+ if(t==="mal")h=`<label>Total harta (uang, tabungan, emas/perak dinilai Rp, dikurangi utang jatuh tempo)</label><input type="number" id="zAmt" placeholder="mis. 150000000">
+ <small>Syarat: milik penuh, mencapai nisab 85 gram emas, dan haul 1 tahun hijriah. Kadar 2,5%.</small>`;
+ if(t==="profesi")h=`<label>Penghasilan bersih per bulan (Rp)</label><input type="number" id="zAmt" placeholder="mis. 10000000">
+ <small>Nisab setara 85 gram emas per tahun (per bulan: nisab tahunan ÷ 12). Kadar 2,5%, boleh dibayar bulanan.</small>`;
+ if(t==="dagang")h=`<label>Nilai barang dagangan + uang kas + piutang lancar − utang (Rp)</label><input type="number" id="zAmt">
+ <small>Nisab 85 gram emas, haul 1 tahun, kadar 2,5% dari nilai akhir tahun.</small>`;
+ if(t==="tani")h=`<label>Hasil panen (kg gabah/beras/setara)</label><input type="number" id="zAmt">
+ <label>Cara pengairan</label><select id="zIrr"><option value="10">Tadah hujan / sungai tanpa biaya (10%)</option><option value="5">Irigasi berbiaya (5%)</option></select>
+ <small>Nisab 5 wasaq ≈ 653 kg gabah (atau ±520 kg beras). Dibayar tiap panen, tanpa haul.</small>`;
+ if(t==="ternak")h=`<label>Jenis ternak</label><select id="zAnimal"><option value="kambing">Kambing/domba</option><option value="sapi">Sapi/kerbau</option><option value="unta">Unta</option></select>
+ <label>Jumlah ekor</label><input type="number" id="zAmt">
+ <small>Syarat: digembalakan (sa'imah), mencapai nisab, haul 1 tahun.</small>`;
+ if(t==="fitrah")h=`<label>Jumlah jiwa yang dizakati</label><input type="number" id="zAmt" value="1">
+ <small>1 sha' ≈ 2,5–2,7 kg beras per jiwa; dihitung 2,5 kg × harga beras. Dibayar sebelum salat Idulfitri.</small>`;
+ if(t==="rikaz")h=`<label>Nilai harta temuan (Rp)</label><input type="number" id="zAmt">
+ <small>Kadar 20% (seperlima), tanpa nisab dan tanpa haul menurut jumhur.</small>`;
+ $("zBody").innerHTML=h;}
+function ternakZakat(jenis,n){
+ if(jenis==="kambing"){if(n<40)return null;if(n<=120)return "1 ekor kambing/domba";if(n<=200)return "2 ekor";if(n<=300)return "3 ekor";return Math.floor(n/100)+" ekor (1 per 100 ekor)";}
+ if(jenis==="sapi"){if(n<30)return null;if(n<40)return "1 ekor tabi' (sapi umur 1 tahun)";if(n<60)return "1 ekor musinnah (umur 2 tahun)";if(n<70)return "2 ekor tabi'";if(n<80)return "1 musinnah + 1 tabi'";return "dihitung per 30 ekor tabi' / per 40 ekor musinnah — konfirmasi ke ulama setempat";}
+ if(n<5)return null;if(n<10)return "1 ekor kambing";if(n<15)return "2 ekor kambing";if(n<20)return "3 ekor kambing";if(n<25)return "4 ekor kambing";
+ if(n<36)return "1 ekor bintu makhad (unta betina 1 tahun)";if(n<46)return "1 ekor bintu labun (2 tahun)";if(n<61)return "1 ekor hiqqah (3 tahun)";
+ if(n<76)return "1 ekor jadza'ah (4 tahun)";if(n<91)return "2 ekor bintu labun";if(n<121)return "2 ekor hiqqah";
+ return "dihitung per 40 ekor bintu labun / per 50 ekor hiqqah — konfirmasi ke ulama setempat";}
+function calcZakat(){const t=$("zType").value,amt=num("zAmt"),gold=num("goldPrice")||1500000,rice=num("ricePrice")||15000;
+ const nisab=85*gold;let wajib=false,hasil="",detail="";
+ if(t==="mal"||t==="dagang"){wajib=amt>=nisab;detail=`Nisab 85 gram emas = ${rp(nisab)}. Harta Anda ${rp(amt)}.`;hasil=rp(amt*0.025);}
+ if(t==="profesi"){const nm=nisab/12;wajib=amt>=nm;detail=`Nisab bulanan = ${rp(nisab)} ÷ 12 = ${rp(nm)}. Penghasilan ${rp(amt)}/bulan.`;hasil=rp(amt*0.025)+" per bulan";}
+ if(t==="tani"){const rate=+$("zIrr").value;wajib=amt>=653;detail=`Nisab ±653 kg gabah. Panen ${amt.toLocaleString("id-ID")} kg, kadar ${rate}%.`;hasil=(amt*rate/100).toLocaleString("id-ID")+" kg (atau senilai "+rp(amt*rate/100*rice)+")";}
+ if(t==="ternak"){const z=ternakZakat($("zAnimal").value,amt);wajib=!!z;detail=`Jumlah ${amt} ekor ${$("zAnimal").value}.`;hasil=z||"—";}
+ if(t==="fitrah"){wajib=amt>0;detail=`${amt} jiwa × 2,5 kg beras × ${rp(rice)}.`;hasil=rp(amt*2.5*rice)+" (atau "+(amt*2.5).toLocaleString("id-ID")+" kg beras)";}
+ if(t==="rikaz"){wajib=amt>0;detail="Kadar 20% dari nilai temuan.";hasil=rp(amt*0.2);}
+ $("zOut").innerHTML=`<div class="result"><div class="big">${wajib?"Wajib zakat: "+hasil:"Belum wajib zakat"}</div>
+ <p>${detail}</p><small>${wajib?ASNAF:"Tetap dianjurkan bersedekah semampunya."}</small></div>`;}
+/* ---- Faraid ---- */
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+function F(n,d){if(n===0)return[0,1];const g=gcd(Math.abs(n),Math.abs(d));return[n/g,d/g];}
+const fadd=(a,b)=>F(a[0]*b[1]+b[0]*a[1],a[1]*b[1]);
+const fsub=(a,b)=>F(a[0]*b[1]-b[0]*a[1],a[1]*b[1]);
+const fmul=(a,b)=>F(a[0]*b[0],a[1]*b[1]);
+const fdiv=(a,b)=>F(a[0]*b[1],a[1]*b[0]);
+const fval=a=>a[0]/a[1];
+const fstr=a=>a[1]===1?String(a[0]):a[0]+"/"+a[1];
+function computeFaraid(h){
+ // h: {suami,istri,ayah,ibu,kakek,nenek,anakL,anakP,cucuL,cucuP,sdrL,sdrP,sdrLayah,sdrPayah,sdrLibu,sdrPibu}
+ const out=[],blocked=[];
+ const desc=h.anakL+h.anakP+h.cucuL+h.cucuP>0, maleDesc=h.anakL+h.cucuL>0;
+ const sibCount=h.sdrL+h.sdrP+h.sdrLayah+h.sdrPayah+h.sdrLibu+h.sdrPibu;
+ const add=(name,share,reason)=>{if(fval(share)>0)out.push({name,share,reason});};
+ const block=(name,reason)=>blocked.push({name,reason});
+ let fixed=[]; // {name,share,reason,spouse}
+ const put=(name,share,reason,spouse)=>fixed.push({name,share,reason,spouse:!!spouse});
+ if(h.suami)put("Suami",desc?F(1,4):F(1,2),desc?"1/4 karena ada keturunan":"1/2 karena tidak ada keturunan",true);
+ if(h.istri)put("Istri"+(h.istri>1?" ("+h.istri+" orang, dibagi rata)":""),desc?F(1,8):F(1,4),(desc?"1/8":"1/4")+" karena "+(desc?"ada keturunan":"tidak ada keturunan"),true);
+ const umariyyah=(h.suami||h.istri)&&h.ibu&&h.ayah&&!desc&&sibCount<2;
+ if(h.ibu){
+   if(umariyyah){const sp=fixed.reduce((a,x)=>fadd(a,x.share),F(0,1));
+     put("Ibu",fmul(fsub(F(1,1),sp),F(1,3)),"1/3 dari sisa setelah bagian pasangan (umariyyatain)");}
+   else if(desc||sibCount>=2)put("Ibu",F(1,6),"1/6 karena ada keturunan atau dua saudara atau lebih");
+   else put("Ibu",F(1,3),"1/3 karena tidak ada keturunan dan saudara kurang dari dua");
+ }
+ if(h.nenek){if(h.ibu)block("Nenek","terhijab oleh ibu");
+   else if(h.ayah&&h.nenekDariAyah)block("Nenek dari ayah","terhijab oleh ayah");
+   else put("Nenek"+(h.nenek>1?" ("+h.nenek+" orang, dibagi rata)":""),F(1,6),"1/6");}
+ if(h.anakP&&!h.anakL)put("Anak perempuan"+(h.anakP>1?" ("+h.anakP+" orang, dibagi rata)":""),h.anakP===1?F(1,2):F(2,3),h.anakP===1?"1/2 (sendiri)":"2/3 (dua atau lebih)");
+ let cucuPAshabah=false;
+ if(h.cucuP&&!h.anakL){
+   if(h.cucuL)cucuPAshabah=true;
+   else if(h.anakP===0)put("Cucu perempuan"+(h.cucuP>1?" ("+h.cucuP+" orang, dibagi rata)":""),h.cucuP===1?F(1,2):F(2,3),"kedudukan seperti anak perempuan");
+   else if(h.anakP===1)put("Cucu perempuan"+(h.cucuP>1?" ("+h.cucuP+" orang, dibagi rata)":""),F(1,6),"1/6 penyempurna 2/3 (takmilah)");
+   else block("Cucu perempuan","terhijab oleh dua anak perempuan atau lebih");
+ } else if(h.cucuP&&h.anakL)block("Cucu perempuan","terhijab oleh anak laki-laki");
+ const sibBlockedBy=maleDesc?"keturunan laki-laki":(h.ayah?"ayah":null);
+ const sisterAshabahGhair=(h.anakP>0||h.cucuP>0)&&!maleDesc&&!h.ayah&&h.sdrP>0&&!h.sdrL;
+ if(h.sdrP){
+   if(sibBlockedBy)block("Saudara perempuan kandung","terhijab oleh "+sibBlockedBy);
+   else if(h.sdrL){/* ashabah bersama saudara laki */}
+   else if(sisterAshabahGhair){/* ashabah ma'al ghair */}
+   else put("Saudara perempuan kandung"+(h.sdrP>1?" ("+h.sdrP+" orang, dibagi rata)":""),h.sdrP===1?F(1,2):F(2,3),h.sdrP===1?"1/2 (sendiri)":"2/3 (dua atau lebih)");
+ }
+ const seayahBlocked=h.sdrL?"saudara laki-laki kandung":(sisterAshabahGhair?"saudara perempuan kandung yang menjadi ashabah ma'al ghair":sibBlockedBy);
+ if(h.sdrPayah){
+   if(seayahBlocked)block("Saudara perempuan seayah","terhijab oleh "+seayahBlocked);
+   else if(h.sdrLayah){/* ashabah */}
+   else if(h.sdrP>=2)block("Saudara perempuan seayah","terhijab oleh dua saudara perempuan kandung");
+   else if(h.sdrP===1)put("Saudara perempuan seayah"+(h.sdrPayah>1?" ("+h.sdrPayah+" orang, dibagi rata)":""),F(1,6),"1/6 penyempurna 2/3");
+   else if(h.anakP>0||h.cucuP>0){/* ashabah ma'al ghair */}
+   else put("Saudara perempuan seayah"+(h.sdrPayah>1?" ("+h.sdrPayah+" orang, dibagi rata)":""),h.sdrPayah===1?F(1,2):F(2,3),h.sdrPayah===1?"1/2 (sendiri)":"2/3 (dua atau lebih)");
+ }
+ const seibu=h.sdrLibu+h.sdrPibu;
+ if(seibu){
+   if(desc||h.ayah||h.kakek)block("Saudara seibu","terhijab oleh keturunan/ayah/kakek");
+   else put("Saudara seibu ("+seibu+" orang, laki-perempuan sama rata)",seibu===1?F(1,6):F(1,3),seibu===1?"1/6 (sendiri)":"1/3 dibagi rata");
+ }
+ // ayah / kakek fixed 1/6 bila ada keturunan
+ if(h.ayah&&desc)put("Ayah",F(1,6),"1/6 karena ada keturunan");
+ else if(h.kakek&&!h.ayah&&desc)put("Kakek",F(1,6),"1/6, kedudukan seperti ayah");
+ if(h.kakek&&h.ayah)block("Kakek","terhijab oleh ayah");
+ if(h.cucuL&&h.anakL)block("Cucu laki-laki","terhijab oleh anak laki-laki");
+ if(h.sdrL&&sibBlockedBy)block("Saudara laki-laki kandung","terhijab oleh "+sibBlockedBy);
+ if(h.sdrLayah&&(seayahBlocked||h.sdrL))block("Saudara laki-laki seayah","terhijab oleh "+(h.sdrL?"saudara laki-laki kandung":seayahBlocked));
+ let totalFixed=fixed.reduce((a,x)=>fadd(a,x.share),F(0,1));
+ let sisa=fsub(F(1,1),totalFixed);
+ // tentukan ashabah berurutan
+ let ashabah=null; // {parts:[{name,weight,reason}]}
+ if(h.anakL){const parts=[{name:"Anak laki-laki"+(h.anakL>1?" ("+h.anakL+" orang)":""),weight:2*h.anakL,reason:"ashabah, laki-laki dua bagian perempuan"}];
+   if(h.anakP)parts.push({name:"Anak perempuan"+(h.anakP>1?" ("+h.anakP+" orang)":""),weight:h.anakP,reason:"ashabah bersama anak laki-laki (2:1)"});
+   ashabah=parts;}
+ else if(h.cucuL){const parts=[{name:"Cucu laki-laki"+(h.cucuL>1?" ("+h.cucuL+" orang)":""),weight:2*h.cucuL,reason:"ashabah"}];
+   if(cucuPAshabah)parts.push({name:"Cucu perempuan"+(h.cucuP>1?" ("+h.cucuP+" orang)":""),weight:h.cucuP,reason:"ashabah bersama cucu laki-laki (2:1)"});
+   ashabah=parts;}
+ else if(h.ayah){ashabah=[{name:"Ayah",weight:1,reason:desc?"1/6 + sisa sebagai ashabah":"ashabah (mengambil seluruh sisa)"}];}
+ else if(h.kakek&&!(h.sdrL||h.sdrP||h.sdrLayah||h.sdrPayah)){ashabah=[{name:"Kakek",weight:1,reason:desc?"1/6 + sisa sebagai ashabah":"ashabah, kedudukan seperti ayah"}];}
+ else if(h.kakek&&(h.sdrL||h.sdrP||h.sdrLayah||h.sdrPayah)&&!desc){
+   // muqasamah sederhana: kakek memilih yang terbesar antara 1/6 harta, 1/3 sisa, atau berbagi seperti saudara laki-laki
+   const sibW=2*(h.sdrL||h.sdrLayah)+ (h.sdrL?h.sdrP:h.sdrPayah);
+   const muq=fdiv(fmul(sisa,F(2,1)),F(2+sibW,1));
+   const third=fmul(sisa,F(1,3)), sixth=F(1,6);
+   let kShare=muq,kReason="muqasamah (berbagi seperti saudara laki-laki)";
+   if(fval(third)>fval(kShare)){kShare=third;kReason="1/3 dari sisa (lebih baik bagi kakek)";}
+   if(fval(sixth)>fval(kShare)&&fval(sixth)<=fval(sisa)){kShare=sixth;kReason="1/6 harta (lebih baik bagi kakek)";}
+   if(fval(kShare)>fval(sisa))kShare=sisa;
+   fixed.push({name:"Kakek",share:kShare,reason:kReason});
+   totalFixed=fadd(totalFixed,kShare);sisa=fsub(F(1,1),totalFixed);
+   if(h.sdrL)ashabah=[{name:"Saudara laki-laki kandung"+(h.sdrL>1?" ("+h.sdrL+" orang)":""),weight:2*h.sdrL,reason:"ashabah setelah bagian kakek"},
+     ...(h.sdrP?[{name:"Saudara perempuan kandung"+(h.sdrP>1?" ("+h.sdrP+" orang)":""),weight:h.sdrP,reason:"ashabah bersama saudara laki-laki (2:1)"}]:[])];
+   else if(h.sdrP&&!(h.anakP||h.cucuP))ashabah=null; // saudara perempuan sudah fardhu di atas bila ada; bila belum, ditangani radd
+   else if(h.sdrLayah)ashabah=[{name:"Saudara laki-laki seayah"+(h.sdrLayah>1?" ("+h.sdrLayah+" orang)":""),weight:2*h.sdrLayah,reason:"ashabah setelah bagian kakek"},
+     ...(h.sdrPayah?[{name:"Saudara perempuan seayah"+(h.sdrPayah>1?" ("+h.sdrPayah+" orang)":""),weight:h.sdrPayah,reason:"ashabah bersama saudara laki-laki seayah (2:1)"}]:[])];
+ }
+ else if(h.sdrL&&!sibBlockedBy){const parts=[{name:"Saudara laki-laki kandung"+(h.sdrL>1?" ("+h.sdrL+" orang)":""),weight:2*h.sdrL,reason:"ashabah"}];
+   if(h.sdrP)parts.push({name:"Saudara perempuan kandung"+(h.sdrP>1?" ("+h.sdrP+" orang)":""),weight:h.sdrP,reason:"ashabah bersama saudara laki-laki (2:1)"});
+   ashabah=parts;}
+ else if(sisterAshabahGhair){ashabah=[{name:"Saudara perempuan kandung"+(h.sdrP>1?" ("+h.sdrP+" orang)":""),weight:1,reason:"ashabah ma'al ghair (bersama anak/cucu perempuan)"}];}
+ else if(h.sdrLayah&&!seayahBlocked){const parts=[{name:"Saudara laki-laki seayah"+(h.sdrLayah>1?" ("+h.sdrLayah+" orang)":""),weight:2*h.sdrLayah,reason:"ashabah"}];
+   if(h.sdrPayah)parts.push({name:"Saudara perempuan seayah"+(h.sdrPayah>1?" ("+h.sdrPayah+" orang)":""),weight:h.sdrPayah,reason:"ashabah bersama saudara laki-laki seayah (2:1)"});
+   ashabah=parts;}
+ else if(h.sdrPayah&&!seayahBlocked&&(h.anakP>0||h.cucuP>0)&&h.sdrP===0){ashabah=[{name:"Saudara perempuan seayah"+(h.sdrPayah>1?" ("+h.sdrPayah+" orang)":""),weight:1,reason:"ashabah ma'al ghair"}];}
+ let note="";
+ if(fval(totalFixed)>1){
+   // 'aul: semua fardhu dikurangi proporsional; ashabah tidak kebagian
+   note="'Aul: jumlah bagian fardhu melebihi harta, semua dikurangi secara proporsional.";
+   fixed.forEach(x=>add(x.name,fdiv(x.share,totalFixed),x.reason+" — dikurangi 'aul dari "+fstr(x.share)));
+   if(ashabah)ashabah.forEach(p=>{if(!out.find(o=>o.name===p.name))block(p.name,"tidak kebagian sisa karena 'aul");});
+ } else {
+   fixed.forEach(x=>add(x.name,x.share,x.reason));
+   if(fval(sisa)>0){
+     if(ashabah){const tw=ashabah.reduce((a,p)=>a+p.weight,0);
+       ashabah.forEach(p=>{const ex=out.find(o=>o.name===p.name);
+         const sh=fmul(sisa,F(p.weight,tw));
+         if(ex){ex.share=fadd(ex.share,sh);ex.reason+=" + sisa ashabah";}
+         else add(p.name,sh,p.reason);});}
+     else{
+       const raddHeirs=fixed.filter(x=>!x.spouse);
+       if(raddHeirs.length){note="Radd: sisa dikembalikan kepada ahli waris fardhu selain suami/istri secara proporsional.";
+         const base=raddHeirs.reduce((a,x)=>fadd(a,x.share),F(0,1));
+         raddHeirs.forEach(x=>{const ex=out.find(o=>o.name===x.name);
+           ex.share=fadd(ex.share,fmul(sisa,fdiv(x.share,base)));ex.reason+=" + radd";});}
+       else{note="Sisa harta tidak ada ahli warisnya menurut daftar ini — diserahkan ke baitul mal / diatur ulama setempat.";
+         out.push({name:"Sisa (baitul mal)",share:sisa,reason:"tidak ada ahli waris penerima sisa"});}
+     }
+   }
+ }
+ return {shares:out,blocked,note};
+}
+const HEIRS=[["suami","Suami (0/1)"],["istri","Istri (jumlah)"],["ayah","Ayah (0/1)"],["ibu","Ibu (0/1)"],["kakek","Kakek dari ayah (0/1)"],["nenek","Nenek (jumlah)"],
+["anakL","Anak laki-laki"],["anakP","Anak perempuan"],["cucuL","Cucu laki-laki dari anak laki-laki"],["cucuP","Cucu perempuan dari anak laki-laki"],
+["sdrL","Saudara laki-laki kandung"],["sdrP","Saudara perempuan kandung"],["sdrLayah","Saudara laki-laki seayah"],["sdrPayah","Saudara perempuan seayah"],
+["sdrLibu","Saudara laki-laki seibu"],["sdrPibu","Saudara perempuan seibu"]];
+function renderFaraid(){view={name:"calc"};$("headTitle").textContent="Kalkulator Waris / Faraid";window.scrollTo(0,0);
+ $("app").innerHTML=`
+ <label>Total harta peninggalan (Rp)</label><input type="number" id="fHarta" placeholder="mis. 240000000">
+ <div class="grid2"><div><label>Biaya jenazah (Rp)</label><input type="number" id="fJenazah" value="0"></div>
+ <div><label>Utang pewaris (Rp)</label><input type="number" id="fUtang" value="0"></div></div>
+ <label>Wasiat (Rp, maks 1/3 sisa setelah jenazah &amp; utang)</label><input type="number" id="fWasiat" value="0">
+ <p class="sub">Isi jumlah ahli waris yang masih hidup:</p>
+ <div class="grid2">${HEIRS.map(([k,l])=>`<div><label>${l}</label><input type="number" id="h_${k}" value="0" min="0"></div>`).join("")}</div>
+ <button class="btn" onclick="calcFaraid()">Hitung pembagian</button>
+ <div id="fOut"></div>
+ <div class="note">Perhitungan mazhab Syafi'i untuk ahli waris yang tercantum. Kasus khusus (kakek bersama saudara, ahli waris lain seperti paman/keponakan, wasiat kepada ahli waris, harta bersama suami-istri) konfirmasikan kepada ulama/KUA/pengadilan agama.</div>`;
+ bar([{label:"‹ Kembali",fn:renderCalcMenu}]);}
+function calcFaraid(){
+ const harta=num("fHarta"),jenazah=num("fJenazah"),utang=num("fUtang");
+ let sisaAwal=harta-jenazah-utang;
+ if(sisaAwal<=0){$("fOut").innerHTML='<div class="result">Harta habis untuk biaya jenazah dan utang; tidak ada yang diwariskan.</div>';return;}
+ let wasiat=Math.min(num("fWasiat"),sisaAwal/3);
+ const bersih=sisaAwal-wasiat;
+ const h={};HEIRS.forEach(([k])=>h[k]=Math.max(0,parseInt($("h_"+k).value)||0));
+ if(h.suami>1)h.suami=1;if(h.ayah>1)h.ayah=1;if(h.ibu>1)h.ibu=1;if(h.kakek>1)h.kakek=1;
+ const r=computeFaraid(h);
+ let html=`<div class="result"><p>Harta ${rp(harta)} − jenazah ${rp(jenazah)} − utang ${rp(utang)}${wasiat>0?" − wasiat "+rp(wasiat):""} = <b>harta waris bersih ${rp(bersih)}</b></p>`;
+ if(r.note)html+=`<p>${esc(r.note)}</p>`;
+ html+=`<table><tr><th>Ahli waris</th><th>Bagian</th><th>Nominal</th><th>Keterangan</th></tr>`;
+ r.shares.forEach(s=>{html+=`<tr><td>${esc(s.name)}</td><td>${fstr(s.share)}</td><td>${rp(fval(s.share)*bersih)}</td><td>${esc(s.reason)}</td></tr>`;});
+ html+="</table>";
+ if(r.blocked.length){html+=`<p><b>Tidak menerima:</b></p><table>`+r.blocked.map(b=>`<tr><td>${esc(b.name)}</td><td>${esc(b.reason)}</td></tr>`).join("")+"</table>";}
+ html+="</div>";$("fOut").innerHTML=html;}
+DATA=window.DATA;renderMenu();
+</script></body></html>
