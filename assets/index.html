@@ -24,6 +24,9 @@ input[type=search],input[type=number],select{width:100%;padding:12px;border:1px 
 .arabic{direction:rtl;text-align:right;font-family:"Amiri Quran","LPMQ Isep Misbah","Noto Naskh Arabic",serif;line-height:2.1;white-space:pre-wrap;word-break:break-word;padding:6px 2px}
 .trans{color:var(--muted);line-height:1.6;white-space:pre-wrap;border-right:3px solid var(--accent2);padding:2px 10px 2px 2px;margin:2px 0 14px;font-size:14px}
 .note{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;color:var(--muted);font-size:14px;line-height:1.6;margin:14px 0}
+.foto-guru{margin:14px 0;text-align:center}
+.foto-guru img{max-width:100%;height:auto;border-radius:14px;border:1px solid var(--border)}
+.foto-guru figcaption{color:var(--muted);font-size:13px;margin-top:6px}
 h2.title{font-size:17px;line-height:1.35;margin:6px 0 2px}
 .sub{color:var(--muted);font-size:14px;margin-bottom:8px}
 #bottombar{position:fixed;left:0;right:0;bottom:0;background:var(--bar);display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));z-index:6}
@@ -105,6 +108,7 @@ function openSection(id){
  ar.forEach((p,i)=>{h+=`<div class="arabic" style="font-size:${fontSize}px">${esc(p)}</div>`;
    if(tr[i])h+=`<div class="trans" style="display:none">${esc(tr[i])}</div>`;});
  if(s.body&&s.body.trim())s.body.split(/\n\s*\n/).forEach(p=>{h+=`<div class="note">${esc(p)}</div>`;});
+ if(s.title.includes("Tashowwur"))h+=`<figure class="foto-guru"><img src="foto-guru-tashowwur.jpg" alt="KH. Ahmad Nawawi bin H. Kustana"><figcaption>KH. Ahmad Nawawi bin H. Kustana</figcaption></figure>`;
  if(s.note&&s.note.trim())h+=`<div class="note"><b>Catatan:</b> ${esc(s.note)}</div>`;
  $("app").innerHTML=h;
  bar([{label:"‹ Kembali",fn:()=>renderGroup(s.groupName)},

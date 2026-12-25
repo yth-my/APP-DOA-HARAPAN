@@ -5,7 +5,7 @@ istighotsah, Al-Barzanji, Fasholatan, Kitab Al-Hikam, fiqih praktis, serta
 kalkulator zakat dan waris (faraid). Total 158 bagian (termasuk Tarekat Syathariyah 5 bagian rangkaian ijazah).
 
 - Package: `id.edunusa.doaharapan`
-- Versi: 1.6 (versionCode 7) — ikon baru dua tangan menengadah embos keemasan
+- Versi: 1.7 (versionCode 8) — ikon tangan menengadah embos keemasan; foto Guru KH. Ahmad Nawawi bin H. Kustana disisipkan di bagian Tashowwur (Tarekat Syathariyah)
 - minSdk 24, targetSdk 34
 - Offline penuh, tanpa izin apa pun (tidak ada izin INTERNET)
 
@@ -22,7 +22,7 @@ kalkulator zakat dan waris (faraid). Total 158 bagian (termasuk Tarekat Syathari
   aapt2 compile/link → javac → d8 → zipalign → apksigner.
 
 ## Catatan repo
-- File biner (font `assets/AmiriQuran.ttf` dan ikon PNG di `res/mipmap-*`, termasuk ikon tangan berdoa v1.5)
+- File biner (font `assets/AmiriQuran.ttf`, ikon PNG di `res/mipmap-*`, dan foto `assets/foto-guru-tashowwur.jpg` untuk bagian Tashowwur)
   belum ikut terunggah ke repo ini; salinan lengkap proyek ada di komputer
   pengembang. Font Arab memakai Amiri Quran yang disematkan.
 - Keystore penandatangan TIDAK disimpan di repo ini demi keamanan.
