@@ -2,7 +2,7 @@
 
 Aplikasi Android offline berisi kumpulan doa dan bacaan: ziarah, sholawat,
 istighotsah, Al-Barzanji, Fasholatan, Kitab Al-Hikam, fiqih praktis, serta
-kalkulator zakat dan waris (faraid). Total 154 bagian.
+kalkulator zakat dan waris (faraid). Total 162 bagian (termasuk Tarekat Syathariyah 8 bagian).
 
 - Package: `id.edunusa.doaharapan`
 - minSdk 24, targetSdk 34
@@ -12,7 +12,7 @@ kalkulator zakat dan waris (faraid). Total 154 bagian.
 - `assets/index.html` — seluruh UI + logika (menu kelompok urut abjad A–Z,
   bacaan dipisah per bagian, pencarian toleran ejaan, mode gelap/terang,
   penanda terakhir dibaca, salin teks, kalkulator zakat & faraid).
-- `assets/data.js` — data 154 bagian yang disematkan ke aplikasi.
+- `assets/data.js` — data 162 bagian yang disematkan ke aplikasi.
 - `sections-raw.json` — data mentah sumber `assets/data.js`.
 - `src/id/edunusa/doaharapan/MainActivity.java` — satu Activity + WebView,
   tombol Back bertingkat, jembatan salin teks.

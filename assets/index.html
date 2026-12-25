@@ -45,7 +45,7 @@ small{color:var(--muted);line-height:1.55;display:block}
 <div class="toast" id="toast"></div>
 <script src="data.js"></script><script>
 "use strict";
-const GROUPS=["Al-Barzanji","Basyairul Khoirot","Fasholatan","Fiqih Praktis","Istighotsah Ahad Legi","Istighotsah Musabbi'at","Kalkulator Syariah","Khulashoh","Kitab Al-Hikam","Sholawat Muabbad","Ziarah"];
+const GROUPS=["Al-Barzanji","Basyairul Khoirot","Fasholatan","Fiqih Praktis","Istighotsah Ahad Legi","Istighotsah Musabbi'at","Kalkulator Syariah","Khulashoh","Kitab Al-Hikam","Sholawat Muabbad","Tarekat Syathariyah","Ziarah"];
 let DATA=[], view={name:"menu"}, fontSize=+(localStorage.getItem("fontSize")||36), showTrans=false;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -58,7 +58,7 @@ const byGroup=g=>DATA.filter(s=>s.groupName===g).sort((a,b)=>a.sortOrder-b.sortO
 function bar(buttons){$("bottombar").innerHTML=buttons.map((b,i)=>`<button data-i="${i}" ${b.disabled?"disabled":""}>${esc(b.label)}</button>`).join("");
  [...$("bottombar").children].forEach((el,i)=>el.onclick=buttons[i].fn);}
 function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/['’`]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();}
-const SYN={jama:"jamak",qosor:"qashar",qasar:"qashar",tolaal:"thalaal",tholaal:"thalaal",badru:"badru",istighotshah:"istighotsah",istighosah:"istighotsah",sholawat:"shalawat",solawat:"shalawat",doa:"doa",ziaroh:"ziarah",jiyaroh:"ziarah",barjanji:"barzanji",berzanji:"barzanji",hikam:"hikam",fasolatan:"fasholatan",pasolatan:"fasholatan",muabad:"muabbad",musabiat:"musabbiat",khoirot:"khoirot",basyairul:"basyairul"};
+const SYN={jama:"jamak",qosor:"qashar",qasar:"qashar",tolaal:"thalaal",tholaal:"thalaal",badru:"badru",istighotshah:"istighotsah",istighosah:"istighotsah",sholawat:"shalawat",solawat:"shalawat",doa:"doa",ziaroh:"ziarah",jiyaroh:"ziarah",barjanji:"barzanji",berzanji:"barzanji",hikam:"hikam",fasolatan:"fasholatan",pasolatan:"fasholatan",muabad:"muabbad",musabiat:"musabbiat",khoirot:"khoirot",basyairul:"basyairul",toriqoh:"tarekat",thoriqoh:"tarekat",tarekat:"tarekat",syathoriah:"syathariyah",syathoriyah:"syathariyah",sathariyah:"syathariyah"};
 function searchKey(s){return norm(s).split(" ").map(w=>SYN[w]||w).join(" ");}
 function renderMenu(){
  view={name:"menu"};$("headTitle").textContent="Doa dan Harapan";window.scrollTo(0,0);
@@ -78,7 +78,7 @@ function renderMenu(){
    if(q.length<2){$("results").innerHTML="";$("menuCards").style.display="";return;}
    const words=q.split(" ");
    const hits=DATA.filter(s=>{let extra="";if(/mahallul/i.test(s.title))extra=" thalaal badru tolaal badru ya nabi salam";
-     const k=searchKey(s.groupName+" "+s.title+" "+s.translation)+extra;return words.every(w=>k.includes(w));}).slice(0,40);
+     const k=searchKey(s.groupName+" "+s.title+" "+s.translation+" "+(s.body||""))+extra;return words.every(w=>k.includes(w));}).slice(0,40);
    $("menuCards").style.display="none";
    $("results").innerHTML=hits.length?hits.map(s=>`<button class="card" onclick="openSection('${s.id}')"><b>${esc(s.title)}</b><span>${esc(s.groupName)}</span></button>`).join(""):'<p class="sub">Tidak ditemukan.</p>';
  };
@@ -104,6 +104,7 @@ function openSection(id){
  <button class="btn ghost" onclick="copySection('${s.id}')">Salin teks</button></div>`;
  ar.forEach((p,i)=>{h+=`<div class="arabic" style="font-size:${fontSize}px">${esc(p)}</div>`;
    if(tr[i])h+=`<div class="trans" style="display:none">${esc(tr[i])}</div>`;});
+ if(s.body&&s.body.trim())s.body.split(/\n\s*\n/).forEach(p=>{h+=`<div class="note">${esc(p)}</div>`;});
  if(s.note&&s.note.trim())h+=`<div class="note"><b>Catatan:</b> ${esc(s.note)}</div>`;
  $("app").innerHTML=h;
  bar([{label:"‹ Kembali",fn:()=>renderGroup(s.groupName)},
@@ -115,7 +116,7 @@ function chgFont(d){fontSize=Math.min(64,Math.max(28,fontSize+d));localStorage.s
 function toggleTrans(){showTrans=!showTrans;document.querySelectorAll(".trans").forEach(e=>e.style.display=showTrans?"":"none");
  $("transBtn").textContent=showTrans?"Sembunyikan terjemahan":"Tampilkan terjemahan";}
 function copySection(id){const s=DATA.find(x=>String(x.id)===String(id));
- const text=s.title+"\n\n"+s.arabic+"\n\nTerjemahan:\n"+s.translation;
+ const text=s.title+"\n\n"+s.arabic+(s.body?"\n\n"+s.body:"")+"\n\nTerjemahan:\n"+s.translation;
  if(window.AndroidBridge&&AndroidBridge.copyText){AndroidBridge.copyText(text);toast("Teks tersalin");}
  else if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>toast("Teks tersalin"));}
  else toast("Salin tidak tersedia");}
