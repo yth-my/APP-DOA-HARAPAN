@@ -11,7 +11,7 @@ rm -rf "$OUT"; mkdir -p "$OUT/classes" "$OUT/dex" "$OUT/compiled"
 "$BT/aapt2" compile --dir res -o "$OUT/compiled/res.zip"
 "$BT/aapt2" link -o "$OUT/unsigned.apk" -I "$ANDROID_JAR" \
   --manifest AndroidManifest.xml -A assets "$OUT/compiled/res.zip" \
-  --min-sdk-version 24 --target-sdk-version 34 --version-code 5 --version-name 1.4
+  --min-sdk-version 24 --target-sdk-version 34 --version-code 6 --version-name 1.5
 "$JAVA_HOME/bin/javac" -source 8 -target 8 -bootclasspath "$ANDROID_JAR" \
   -d "$OUT/classes" src/id/edunusa/doaharapan/MainActivity.java
 "$BT/d8" --lib "$ANDROID_JAR" --min-api 24 --output "$OUT/dex" \

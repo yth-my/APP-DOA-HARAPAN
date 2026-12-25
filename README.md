@@ -5,6 +5,7 @@ istighotsah, Al-Barzanji, Fasholatan, Kitab Al-Hikam, fiqih praktis, serta
 kalkulator zakat dan waris (faraid). Total 162 bagian (termasuk Tarekat Syathariyah 8 bagian).
 
 - Package: `id.edunusa.doaharapan`
+- Versi: 1.5 (versionCode 6) — ikon baru dua tangan menengadah embos keemasan
 - minSdk 24, targetSdk 34
 - Offline penuh, tanpa izin apa pun (tidak ada izin INTERNET)
 
@@ -21,7 +22,7 @@ kalkulator zakat dan waris (faraid). Total 162 bagian (termasuk Tarekat Syathari
   aapt2 compile/link → javac → d8 → zipalign → apksigner.
 
 ## Catatan repo
-- File biner (font `assets/AmiriQuran.ttf` dan ikon PNG di `res/mipmap-*`)
+- File biner (font `assets/AmiriQuran.ttf` dan ikon PNG di `res/mipmap-*`, termasuk ikon tangan berdoa v1.5)
   belum ikut terunggah ke repo ini; salinan lengkap proyek ada di komputer
   pengembang. Font Arab memakai Amiri Quran yang disematkan.
 - Keystore penandatangan TIDAK disimpan di repo ini demi keamanan.
