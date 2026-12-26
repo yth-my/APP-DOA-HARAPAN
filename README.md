@@ -1,7 +1,7 @@
 # Doa dan Harapan — Aplikasi Android (APK)
 
 APK final: `~/workspace/your_files/doa-dan-harapan.apk`
-Package `id.edunusa.doaharapan`, versionName 1.8 (versionCode 9), minSdk 24, targetSdk 34.
+Package `id.edunusa.doaharapan`, versionName 1.9 (versionCode 10), minSdk 24, targetSdk 34.
 Offline penuh, tanpa izin apa pun (tidak ada izin INTERNET).
 
 ## Isi proyek
