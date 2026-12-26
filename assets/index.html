@@ -145,7 +145,8 @@ function openSection(id){
  </div>`;
  const isBarzanjiBab=s.groupName==="Al-Barzanji"&&/^Bab /.test(s.title);
  ar.forEach((p,i)=>{
-   const txt=isBarzanjiBab?p.split("\n").map(l=>esc(l)+`<span class="ayat-end" aria-hidden="true"></span>`).join("\n"):esc(p);
+   const noMark=/^(بِسْمِ اللهِ|الْجَنَّةُ وَنَعِيْمُهَا|عَطِّرِ اللّٰهُمَّ|اَللّٰهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَيْهِ)/;
+   const txt=isBarzanjiBab?p.split("\n").map(l=>esc(l)+(noMark.test(l.trim())?"":`<span class="ayat-end" aria-hidden="true"></span>`)).join("\n"):esc(p);
    h+=`<div class="arabic" style="font-size:${fontSize}px">${txt}</div>`;
    if(tr[i])h+=`<div class="trans" style="display:none">${esc(tr[i])}</div>`;});
  const isIntro=INTRO_IDS.has(s.id)||/^(Pembuka|Tentang|Sampul)/.test(s.title);
