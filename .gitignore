@@ -14,9 +14,11 @@ captures/
 *.jks
 *.keystore
 keystore.properties
+.keystore-pass
 .env
 
 # Hasil build
 *.apk
 *.aab
+build/
 tools/
