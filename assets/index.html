@@ -57,7 +57,7 @@ small{color:var(--muted);line-height:1.55;display:block}
 <div class="toast" id="toast"></div>
 <script src="data.js"></script><script>
 "use strict";
-const GROUPS=["Al-Barzanji","Basyairul Khoirot","Fasholatan","Fiqih Praktis","Istighotsah Ahad Legi","Istighotsah Musabbi'at","Kalkulator Syariah","Khulashoh","Kitab Al-Hikam","Sholawat Muabbad","Tarekat Syathariyah","Ziarah"];
+const GROUPS=["Al-Barzanji","Basyairul Khoirot","Fasholatan","Istighotsah Ahad Legi","Istighotsah Musabbi'at","Kalkulator Syariah","Khulashoh","Kitab Al-Hikam","Sholawat Muabbad","Tarekat Syathariyah","Ziarah"];
 let DATA=[], view={name:"menu"}, fontSize=+(localStorage.getItem("fontSize30")||30), showTrans=false;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));

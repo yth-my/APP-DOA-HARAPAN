@@ -8,7 +8,8 @@ Android (APK), ditambah Kalkulator Syariah (zakat dan faraid/waris).
 
 ## Keadaan terbaru
 
-- **161 bagian** bacaan (sebelumnya 164).
+- **155 bagian** bacaan (sebelumnya 161; kelompok Fiqih Praktis 6 bagian
+  dihapus atas arahan Kang 28 Desember 2026). Kalkulator Syariah tetap ada.
 - **Sholawat Muabbad menjadi 1 bacaan utuh** dari basmalah sampai penutup;
   keterangan pembukanya tetap tampil di daftar isi. Inilah sebab total turun
   dari 164 menjadi 161.
@@ -36,14 +37,13 @@ Android (APK), ditambah Kalkulator Syariah (zakat dan faraid/waris).
   menu Mahalul Qiyam berisi pilihan versi Al-Barzanji, Diba', dan
   Simtudduror, dengan Thola'al Badru sebagai pilihan terpisah di dalamnya.
 
-## Isi 161 bagian
+## Isi 155 bagian
 
 | Kelompok | Bagian |
 |---|---:|
 | Al-Barzanji | 26 |
 | Basyairul Khoirot | 32 |
 | Fasholatan | 25 |
-| Fiqih Praktis | 6 |
 | Istighotsah Ahad Legi | 8 |
 | Istighotsah Musabbi'at | 13 |
 | Khulashoh | 7 |
@@ -51,7 +51,7 @@ Android (APK), ditambah Kalkulator Syariah (zakat dan faraid/waris).
 | Sholawat Muabbad | 1 |
 | Tarekat Syathariyah | 5 |
 | Ziarah | 10 |
-| **Total** | **161** |
+| **Total** | **155** |
 
 Catatan isi yang masih terbuka:
 
@@ -89,7 +89,7 @@ jadi setiap perubahan harus disamakan ke semuanya:
 1. **Versi link hanya-baca** `doa-dan-harapan-2`. Link publik masih
    menampilkan versi sebelumnya sampai Kang membuka **Share link →
    Sync updates**; jangan disebar sebagai versi terbaru sebelum sync.
-2. **Backup spreadsheet** “Backup Doa dan Harapan” (161 baris data).
+2. **Backup spreadsheet** “Backup Doa dan Harapan” (155 baris data).
 3. **APK Android** dari proyek ini.
 4. **Repo GitHub** `yth-my/APP-DOA-HARAPAN` (teks proyek).
 
@@ -98,42 +98,30 @@ dibuat ulang tanpa diminta.
 
 ## Aplikasi Android (APK)
 
-- Package `id.edunusa.doaharapan`, versionName **1.11** (versionCode 12),
+- Package `id.edunusa.doaharapan`, versionName **1.12** (versionCode 13),
   minSdk 24, targetSdk 34.
 - Offline penuh, tanpa izin apa pun (tidak ada izin INTERNET).
 - Satu Activity + WebView (`src/id/edunusa/doaharapan/MainActivity.java`),
   tombol Back HP bertingkat lewat `window.handleBack()`, jembatan salin teks.
 - Ikon dua tangan menengadah embos keemasan di hijau tua.
 
-### Status APK v1.11
+### Status APK v1.12
 
-Paket v1.11 sudah di-build sampai tahap **siap tanda tangan**
-(`build/aligned.apk`, terverifikasi package, versionCode, dan assets
-LPMQ/data.js/index.html terbaru di dalamnya), tetapi **belum ditandatangani
-dan belum dikirim** karena password keystore lokal yang aman belum tersedia:
-proyek ini belum punya file `.keystore-pass` dan variabel `KS_PASS` tidak ada
-di lingkungan build.
+APK v1.12 (155 bagian, tanpa Fiqih Praktis) ditandatangani dengan keystore
+baru yang sama dengan v1.11, sehingga bisa dipasang menimpa v1.11. Bila HP
+masih memakai v1.10 (keystore lama), v1.10 harus dihapus dulu sebelum
+memasang v1.11/v1.12. Password keystore baru hanya ada di file lokal
+`.keystore-pass` (ter-.gitignore); jangan dikirim lewat chat atau repo.
 
-Dulu password tertulis di script build sehingga APK bisa langsung
-ditandatangani; pada 26 Desember 2026 password itu ditemukan ikut masuk
-riwayat repo, lalu dihapus dari script demi keamanan. Password tidak diambil
-kembali dari riwayat repo dan tidak boleh dikirim lewat chat.
-
-Begitu password tersedia lewat jalur aman (file `.keystore-pass` lokal atau
-variabel lingkungan `KS_PASS`), jalankan `./build.sh` dan APK v1.11
-tertandatangani dengan keystore yang sama sehingga bisa dipasang menimpa
-v1.10 tanpa menghapus data. Membuat keystore baru bukan pilihan karena APK
-hasilnya tidak akan bisa menimpa versi lama.
-
-APK v1.11 belum teruji di HP fisik Kang.
+APK v1.12 belum teruji di HP fisik Kang.
 
 ## Isi proyek
 
 - `assets/index.html` — seluruh UI + logika (menu abjad, bacaan per bagian,
   pencarian, mode gelap/terang, penanda terakhir dibaca, nun iwadh otomatis,
   kalkulator zakat & faraid).
-- `assets/data.js` — data 161 bagian yang dimuat aplikasi.
-- `sections-raw.json` — sumber mentah 161 bagian.
+- `assets/data.js` — data 155 bagian yang dimuat aplikasi.
+- `sections-raw.json` — sumber mentah 155 bagian.
 - `assets/LPMQ-IsepMisbah.woff2` — font Arab utama semua bacaan.
 - `assets/AmiriQuran.ttf` — font Arab cadangan.
 - `assets/foto-guru-tashowwur.jpg` — foto Guru pada bagian Tashowwur.
@@ -143,10 +131,10 @@ APK v1.11 belum teruji di HP fisik Kang.
 - `build.sh` — build manual tanpa Gradle:
   aapt2 compile/link → javac → d8 → zipalign → apksigner.
 - `.gitignore` — mengecualikan `.keystore-pass`, `keystore.jks`, dan `build/`.
-- `keystore.jks` — kunci tanda tangan pribadi Kang untuk sideload, alias
+- `keystore-baru.jks` — kunci tanda tangan baru sejak v1.11, alias
   `doaharapan`. Update APK berikutnya **wajib** memakai keystore ini supaya
-  bisa dipasang menimpa versi lama. Jangan dibagikan dan jangan dimasukkan
-  ke repo.
+  bisa dipasang menimpa v1.11/v1.12. Jangan dibagikan dan jangan dimasukkan
+  ke repo. `keystore-lama-v1.10.jks` adalah kunci lama v1.10.
 - `tools/` — JDK 17 Temurin + Android build-tools 34.0.0 + platform
   android-34 di workspace lokal.
 
@@ -168,7 +156,7 @@ atau simpan password di file `.keystore-pass` lokal (sudah masuk
 ```
 
 Hasil tertandatangani disalin otomatis ke
-`~/workspace/your_files/doa-dan-harapan.apk`.
+`~/workspace/your_files/doa-dan-harapan-v1.12.apk`.
 
 Lampiran APK tidak bisa diunduh Kang dari WhatsApp, jadi APK dikirim lewat
 link unduhan langsung yang kedaluwarsa ±2 hari; siapa pun yang memegang link
@@ -176,10 +164,11 @@ bisa mengunduhnya.
 
 ## Keamanan repo
 
-- Repo `yth-my/APP-DOA-HARAPAN` **jangan dibuat publik dan jangan disebar**:
-  riwayat commit lama pernah memuat password keystore APK (sudah dihapus dari
-  file saat ini sejak 26 Desember 2026, tetapi riwayat lama masih
-  menyimpannya). File keystore sendiri tidak pernah masuk repo.
+- Repo `yth-my/APP-DOA-HARAPAN` publik atas pilihan eksplisit Kang
+  28 Desember 2026 untuk GitHub Pages, walau riwayat commit lama pernah
+  memuat password keystore lama (sudah dihapus dari file saat ini sejak
+  26 Desember 2026; password lama itu dianggap tersebar). File keystore
+  sendiri tidak pernah masuk repo.
 - Jalur push teks tidak membawa file biner, jadi repo tidak memuat
   `assets/LPMQ-IsepMisbah.woff2`, `assets/AmiriQuran.ttf`,
   `assets/foto-guru-tashowwur.jpg`, ikon PNG di `res/`, `keystore.jks`, dan
@@ -190,11 +179,12 @@ bisa mengunduhnya.
 
 ## Verifikasi terakhir
 
-- `sections-raw.json` terbaca 161 bagian; hitungan per kelompok di atas
-  cocok dan jumlahnya tepat 161, Sholawat Muabbad tepat 1 bagian.
+- `sections-raw.json` terbaca 155 bagian; hitungan per kelompok di atas
+  cocok dan jumlahnya tepat 155, Sholawat Muabbad tepat 1 bagian.
 - Hitungan nun iwadh 42 titik sama di versi link dan APK; render visual
   nun kecil tampil di bawah antar kata seperti mushaf.
-- Paket v1.11 siap tanda tangan terverifikasi package/versionCode/assets.
+- Paket v1.12 tertandatangani keystore baru terverifikasi
+  package/versionCode/assets; Fiqih Praktis tidak ada, Kalkulator Syariah tetap.
 - Belum teruji sentuh di HP fisik Kang; yang hanya bisa dipastikan di HP
   Kang adalah tampilan font LPMQ, nun iwadh, tombol Back, dan pasang
-  menimpa v1.10 setelah APK tertandatangani.
+  menimpa v1.11.
