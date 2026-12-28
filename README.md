@@ -69,7 +69,8 @@ Catatan isi yang masih terbuka:
 - Layar pertama hanya menu ringkas satu kartu per kelompok, urut abjad A–Z;
   isi tiap kelompok tetap urutan bacaan.
 - Bacaan dibuka satu-satu, tidak disambung; pindah dengan tombol
-  Sebelumnya/Berikutnya.
+  Sebelumnya/Berikutnya atau gesture geser ala mushaf (geser kanan =
+  Berikutnya, geser kiri = Sebelumnya; ambang 60px dominan horizontal).
 - Tombol Kembali selalu terlihat di bilah bawah.
 - Toolbar simetris lima kolom sama lebar: A−, ukuran px, A+, ikon terjemahan,
   ikon salin.
@@ -98,22 +99,24 @@ dibuat ulang tanpa diminta.
 
 ## Aplikasi Android (APK)
 
-- Package `id.edunusa.doaharapan`, versionName **1.12** (versionCode 13),
+- Package `id.edunusa.doaharapan`, versionName **1.13** (versionCode 14),
   minSdk 24, targetSdk 34.
 - Offline penuh, tanpa izin apa pun (tidak ada izin INTERNET).
 - Satu Activity + WebView (`src/id/edunusa/doaharapan/MainActivity.java`),
   tombol Back HP bertingkat lewat `window.handleBack()`, jembatan salin teks.
 - Ikon dua tangan menengadah embos keemasan di hijau tua.
 
-### Status APK v1.12
+### Status APK v1.13
 
-APK v1.12 (155 bagian, tanpa Fiqih Praktis) ditandatangani dengan keystore
-baru yang sama dengan v1.11, sehingga bisa dipasang menimpa v1.11. Bila HP
+APK v1.13 (155 bagian, tanpa Fiqih Praktis, gesture geser ala mushaf:
+geser kanan = Berikutnya, geser kiri = Sebelumnya) ditandatangani dengan
+keystore baru yang sama dengan v1.11/v1.12, sehingga bisa dipasang menimpa
+v1.11/v1.12. Bila HP
 masih memakai v1.10 (keystore lama), v1.10 harus dihapus dulu sebelum
-memasang v1.11/v1.12. Password keystore baru hanya ada di file lokal
+memasang v1.11/v1.12/v1.13. Password keystore baru hanya ada di file lokal
 `.keystore-pass` (ter-.gitignore); jangan dikirim lewat chat atau repo.
 
-APK v1.12 belum teruji di HP fisik Kang.
+APK v1.13 belum teruji di HP fisik Kang.
 
 ## Isi proyek
 
@@ -156,7 +159,7 @@ atau simpan password di file `.keystore-pass` lokal (sudah masuk
 ```
 
 Hasil tertandatangani disalin otomatis ke
-`~/workspace/your_files/doa-dan-harapan-v1.12.apk`.
+`~/workspace/your_files/doa-dan-harapan-v1.13.apk`.
 
 Lampiran APK tidak bisa diunduh Kang dari WhatsApp, jadi APK dikirim lewat
 link unduhan langsung yang kedaluwarsa ±2 hari; siapa pun yang memegang link
@@ -183,7 +186,7 @@ bisa mengunduhnya.
   cocok dan jumlahnya tepat 155, Sholawat Muabbad tepat 1 bagian.
 - Hitungan nun iwadh 42 titik sama di versi link dan APK; render visual
   nun kecil tampil di bawah antar kata seperti mushaf.
-- Paket v1.12 tertandatangani keystore baru terverifikasi
+- Paket v1.13 tertandatangani keystore baru terverifikasi
   package/versionCode/assets; Fiqih Praktis tidak ada, Kalkulator Syariah tetap.
 - Belum teruji sentuh di HP fisik Kang; yang hanya bisa dipastikan di HP
   Kang adalah tampilan font LPMQ, nun iwadh, tombol Back, dan pasang

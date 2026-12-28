@@ -132,6 +132,7 @@ function renderSubgroup(g,sub){
  const secs=byGroup(g).filter(x=>x.subgroup===sub);
  let h=`<div class="intro">Shalawat yang dibaca sambil berdiri sebagai pengagungan atas kelahiran Nabi Muhammad shallallahu ‘alaihi wasallam. Pilih versi yang mau dibaca:</div>`;
  h+=secs.map((s,i)=>`<button class="card" onclick="openSection('${s.id}')"><b>${i+1}. ${esc(s.title)}</b></button>`).join("");
+ h+=`<div class="sub" style="text-align:center;margin-top:20px">Geser kanan: berikutnya · Geser kiri: sebelumnya</div>`;
  $("app").innerHTML=h;
  bar([{label:"‹ Kembali",fn:()=>renderGroup(g)}]);
 }
@@ -164,6 +165,7 @@ function openSection(id){
  bar([{label:"‹ Kembali",fn:()=>s.subgroup?renderSubgroup(s.groupName,s.subgroup):renderGroup(s.groupName)},
       {label:"‹ Sebelumnya",disabled:idx===0,fn:()=>openSection(secs[idx-1].id)},
       {label:"Berikutnya ›",disabled:idx===secs.length-1,fn:()=>openSection(secs[idx+1].id)}]);
+ swipeNav={prev:idx>0?secs[idx-1].id:null,next:idx<secs.length-1?secs[idx+1].id:null};
 }
 function chgFont(d){fontSize=Math.min(64,Math.max(28,fontSize+d));localStorage.setItem("fontSize30",fontSize);
  document.querySelectorAll(".arabic").forEach(e=>e.style.fontSize=fontSize+"px");const l=$("fontLbl");if(l)l.textContent=fontSize+"px";}
@@ -174,6 +176,28 @@ function copySection(id){const s=DATA.find(x=>String(x.id)===String(id));
  if(window.AndroidBridge&&AndroidBridge.copyText){AndroidBridge.copyText(text);toast("Teks tersalin");}
  else if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>toast("Teks tersalin"));}
  else toast("Salin tidak tersedia");}
+/* Gesture geser di halaman bacaan, ala mushaf: geser kanan = Berikutnya,
+   geser kiri = Sebelumnya. Ambang 60px dan dominan horizontal agar tidak
+   bentrok dengan scroll vertikal, seleksi teks, dan tombol. */
+let swipeNav=null;
+(function(){
+ let sx=0,sy=0,st=0,ok=false;
+ document.addEventListener("touchstart",e=>{
+   ok=false;
+   if(view.name!=="section"||!swipeNav||e.touches.length!==1)return;
+   if(e.target.closest&&e.target.closest("button,input,select,textarea,a"))return;
+   const t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now();ok=true;
+ },{passive:true});
+ document.addEventListener("touchend",e=>{
+   if(!ok||view.name!=="section"||!swipeNav)return;ok=false;
+   if(Date.now()-st>800)return;
+   const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+   if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.5)return;
+   if(window.getSelection&&String(window.getSelection()))return;
+   const id=dx>0?swipeNav.next:swipeNav.prev;
+   if(id!==null&&id!==undefined)openSection(id);
+ },{passive:true});
+})();
 window.handleBack=function(){
  if(view.name==="section"){const s=DATA.find(x=>String(x.id)===String(view.id));if(s&&s.subgroup)renderSubgroup(view.group,s.subgroup);else renderGroup(view.group);return true;}
  if(view.name==="subgroup"){renderGroup(view.group);return true;}
