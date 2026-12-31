@@ -103,28 +103,28 @@ dibuat ulang tanpa diminta.
 
 ## Aplikasi Android (APK)
 
-- Package `id.edunusa.doaharapan`, versionName **1.16** (versionCode 17),
+- Package `id.edunusa.doaharapan`, versionName **1.17** (versionCode 18),
   minSdk 24, targetSdk 34.
 - Offline penuh, tanpa izin apa pun (tidak ada izin INTERNET).
 - Satu Activity + WebView (`src/id/edunusa/doaharapan/MainActivity.java`),
   tombol Back HP bertingkat lewat `window.handleBack()`, jembatan salin teks.
 - Ikon dua tangan menengadah embos keemasan di hijau tua.
 
-### Status APK v1.16
+### Status APK v1.17
 
-APK v1.16 (169 bagian termasuk Janazah 14 bagian, tanpa Fiqih Praktis, gesture geser ala mushaf:
-geser kanan = Berikutnya, geser kiri = Sebelumnya, berjalan terus melewati batas
-kelompok mengikuti urutan menu A–Z sampai bagian terakhir dari 169 bagian
-(perbaikan 31 Desember 2026 atas laporan Kang "tombol swep tidak sampai akhir":
-sebelumnya swipe dan tombol Sebelumnya/Berikutnya berhenti di akhir kelompok); bar bawah halaman
+APK v1.17 (169 bagian termasuk Janazah 14 bagian, tanpa Fiqih Praktis, gesture geser ala mushaf:
+geser kanan = Berikutnya, geser kiri = Sebelumnya, hanya di dalam makalah/kelompok
+menu yang sedang dibuka dan berhenti di ujungnya, tidak pindah ke isi menu lain
+(koreksi Kang 31 Desember 2026: "sweep hanya bisa per makalah, tidak sampai pindah
+ke isi menu yang lain", membalikkan swipe global v1.16); bar bawah halaman
 bacaan 4 tombol ikon sejajar: Home, Sebelumnya, Berikutnya, Terjemah) ditandatangani dengan
 keystore baru yang sama dengan v1.11/v1.12, sehingga bisa dipasang menimpa
 v1.11/v1.12. Bila HP
 masih memakai v1.10 (keystore lama), v1.10 harus dihapus dulu sebelum
-memasang v1.11–v1.16. Password keystore baru hanya ada di file lokal
+memasang v1.11–v1.17. Password keystore baru hanya ada di file lokal
 `.keystore-pass` (ter-.gitignore); jangan dikirim lewat chat atau repo.
 
-APK v1.16 belum teruji di HP fisik Kang.
+APK v1.17 belum teruji di HP fisik Kang.
 
 ## Isi proyek
 
