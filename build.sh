@@ -15,7 +15,7 @@ rm -rf "$OUT"; mkdir -p "$OUT/classes" "$OUT/dex" "$OUT/compiled"
 "$BT/aapt2" compile --dir res -o "$OUT/compiled/res.zip"
 "$BT/aapt2" link -o "$OUT/unsigned.apk" -I "$ANDROID_JAR" \
   --manifest AndroidManifest.xml -A assets "$OUT/compiled/res.zip" \
-  --min-sdk-version 24 --target-sdk-version 34 --version-code 16 --version-name 1.15
+  --min-sdk-version 24 --target-sdk-version 34 --version-code 17 --version-name 1.16
 "$JAVA_HOME/bin/javac" -source 8 -target 8 -bootclasspath "$ANDROID_JAR" \
   -d "$OUT/classes" src/id/edunusa/doaharapan/MainActivity.java
 "$BT/d8" --lib "$ANDROID_JAR" --min-api 24 --output "$OUT/dex" \
@@ -32,5 +32,5 @@ fi
   --key-pass pass:"$KS_PASS" --out "$OUT/doa-dan-harapan.apk" "$OUT/aligned.apk"
 "$BT/apksigner" verify --verbose "$OUT/doa-dan-harapan.apk"
 mkdir -p "$HOME/workspace/your_files"
-cp "$OUT/doa-dan-harapan.apk" "$HOME/workspace/your_files/doa-dan-harapan-v1.15.apk"
-ls -la "$HOME/workspace/your_files/doa-dan-harapan-v1.15.apk"
+cp "$OUT/doa-dan-harapan.apk" "$HOME/workspace/your_files/doa-dan-harapan-v1.16.apk"
+ls -la "$HOME/workspace/your_files/doa-dan-harapan-v1.16.apk"
