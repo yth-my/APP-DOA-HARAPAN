@@ -99,24 +99,25 @@ dibuat ulang tanpa diminta.
 
 ## Aplikasi Android (APK)
 
-- Package `id.edunusa.doaharapan`, versionName **1.13** (versionCode 14),
+- Package `id.edunusa.doaharapan`, versionName **1.14** (versionCode 15),
   minSdk 24, targetSdk 34.
 - Offline penuh, tanpa izin apa pun (tidak ada izin INTERNET).
 - Satu Activity + WebView (`src/id/edunusa/doaharapan/MainActivity.java`),
   tombol Back HP bertingkat lewat `window.handleBack()`, jembatan salin teks.
 - Ikon dua tangan menengadah embos keemasan di hijau tua.
 
-### Status APK v1.13
+### Status APK v1.14
 
-APK v1.13 (155 bagian, tanpa Fiqih Praktis, gesture geser ala mushaf:
-geser kanan = Berikutnya, geser kiri = Sebelumnya) ditandatangani dengan
+APK v1.14 (155 bagian, tanpa Fiqih Praktis, gesture geser ala mushaf:
+geser kanan = Berikutnya, geser kiri = Sebelumnya; bar bawah halaman
+bacaan 4 tombol ikon sejajar: Home, Sebelumnya, Berikutnya, Terjemah) ditandatangani dengan
 keystore baru yang sama dengan v1.11/v1.12, sehingga bisa dipasang menimpa
 v1.11/v1.12. Bila HP
 masih memakai v1.10 (keystore lama), v1.10 harus dihapus dulu sebelum
-memasang v1.11/v1.12/v1.13. Password keystore baru hanya ada di file lokal
+memasang v1.11–v1.14. Password keystore baru hanya ada di file lokal
 `.keystore-pass` (ter-.gitignore); jangan dikirim lewat chat atau repo.
 
-APK v1.13 belum teruji di HP fisik Kang.
+APK v1.14 belum teruji di HP fisik Kang.
 
 ## Isi proyek
 

@@ -38,9 +38,13 @@ input[type=search],input[type=number],select{width:100%;padding:12px;border:1px 
 .foto-guru figcaption{color:var(--muted);font-size:13px;margin-top:6px}
 h2.title{font-size:17px;line-height:1.35;margin:6px 0 2px}
 .sub{color:var(--muted);font-size:14px;margin-bottom:8px}
-#bottombar{position:fixed;left:0;right:0;bottom:0;background:var(--bar);display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));z-index:6}
-#bottombar button{flex:1;background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:12px;padding:12px 6px;font-size:15px}
+#bottombar{position:fixed;left:0;right:0;bottom:0;background:var(--bar);display:flex;gap:8px;padding:7px 12px calc(7px + env(safe-area-inset-bottom));z-index:6}
+#bottombar button{flex:1;background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:12px;padding:6px 4px 5px;font-size:11px;line-height:1.15;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+#bottombar button svg{width:22px;height:22px;color:#e9c46a}
+#bottombar button:active{background:rgba(255,255,255,.28)}
 #bottombar button:disabled{opacity:.35}
+#bottombar button.on{background:rgba(233,196,106,.32)}
+#bottombar button.on svg{color:#fff}
 label{font-size:14px;color:var(--muted);display:block;margin-top:8px}
 table{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px}
 td,th{border-bottom:1px solid var(--border);padding:8px 6px;text-align:left;vertical-align:top}
@@ -73,7 +77,12 @@ function applyTheme(){const d=localStorage.getItem("theme")==="dark";document.bo
 $("themeBtn").onclick=()=>{localStorage.setItem("theme",document.body.classList.contains("dark")?"light":"dark");applyTheme();};
 applyTheme();
 const byGroup=g=>DATA.filter(s=>s.groupName===g).sort((a,b)=>a.sortOrder-b.sortOrder);
-function bar(buttons){$("bottombar").innerHTML=buttons.map((b,i)=>`<button data-i="${i}" ${b.disabled?"disabled":""}>${esc(b.label)}</button>`).join("");
+const BAR_ICONS={
+ home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>',
+ prev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg>',
+ next:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg>',
+ trans:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>'};
+function bar(buttons){$("bottombar").innerHTML=buttons.map((b,i)=>`<button data-i="${i}"${b.id?` id="${b.id}"`:""}${b.active?' class="on"':""} aria-label="${esc(b.label)}"${b.id?' aria-pressed="'+!!b.active+'"':""} ${b.disabled?"disabled":""}>${BAR_ICONS[b.icon]||""}<span>${esc(b.label)}</span></button>`).join("");
  [...$("bottombar").children].forEach((el,i)=>el.onclick=buttons[i].fn);}
 function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/['’`]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();}
 const SYN={jama:"jamak",qosor:"qashar",qasar:"qashar",tolaal:"thalaal",tholaal:"thalaal",badru:"badru",istighotshah:"istighotsah",istighosah:"istighotsah",sholawat:"shalawat",solawat:"shalawat",doa:"doa",ziaroh:"ziarah",jiyaroh:"ziarah",barjanji:"barzanji",berzanji:"barzanji",hikam:"hikam",fasolatan:"fasholatan",pasolatan:"fasholatan",muabad:"muabbad",musabiat:"musabbiat",khoirot:"khoirot",basyairul:"basyairul",toriqoh:"tarekat",thoriqoh:"tarekat",tarekat:"tarekat",syathoriah:"syathariyah",syathoriyah:"syathariyah",sathariyah:"syathariyah"};
@@ -125,7 +134,7 @@ function renderGroup(g){
    }else{n++;h+=`<button class="card" onclick="openSection('${s.id}')"><b>${n}. ${esc(s.title)}</b></button>`;}
  }
  $("app").innerHTML=h;
- bar([{label:"‹ Menu utama",fn:renderMenu}]);
+ bar([{label:"Menu utama",icon:"home",fn:renderMenu}]);
 }
 function renderSubgroup(g,sub){
  view={name:"subgroup",group:g,subgroup:sub};$("headTitle").textContent=sub;window.scrollTo(0,0);
@@ -134,7 +143,7 @@ function renderSubgroup(g,sub){
  h+=secs.map((s,i)=>`<button class="card" onclick="openSection('${s.id}')"><b>${i+1}. ${esc(s.title)}</b></button>`).join("");
  h+=`<div class="sub" style="text-align:center;margin-top:20px">Geser kanan: berikutnya · Geser kiri: sebelumnya</div>`;
  $("app").innerHTML=h;
- bar([{label:"‹ Kembali",fn:()=>renderGroup(g)}]);
+ bar([{label:"Kembali",icon:"home",fn:()=>renderGroup(g)}]);
 }
 function openSection(id){
  const s=DATA.find(x=>String(x.id)===String(id));if(!s)return;
@@ -162,15 +171,17 @@ function openSection(id){
  if(s.title.includes("Tashowwur"))h+=`<figure class="foto-guru"><img src="foto-guru-tashowwur.jpg" alt="KH. Ahmad Nawawi bin H. Kustana"><figcaption>KH. Ahmad Nawawi bin H. Kustana</figcaption></figure>`;
  if(!isIntro&&s.note&&s.note.trim())h+=`<div class="note"><b>Catatan:</b> ${esc(s.note)}</div>`;
  $("app").innerHTML=h;
- bar([{label:"‹ Kembali",fn:()=>s.subgroup?renderSubgroup(s.groupName,s.subgroup):renderGroup(s.groupName)},
-      {label:"‹ Sebelumnya",disabled:idx===0,fn:()=>openSection(secs[idx-1].id)},
-      {label:"Berikutnya ›",disabled:idx===secs.length-1,fn:()=>openSection(secs[idx+1].id)}]);
+ bar([{label:"Home",icon:"home",fn:renderMenu},
+      {label:"Sebelumnya",icon:"prev",disabled:idx===0,fn:()=>openSection(secs[idx-1].id)},
+      {label:"Berikutnya",icon:"next",disabled:idx===secs.length-1,fn:()=>openSection(secs[idx+1].id)},
+      {label:"Terjemah",icon:"trans",id:"barTransBtn",active:showTrans,fn:toggleTrans}]);
  swipeNav={prev:idx>0?secs[idx-1].id:null,next:idx<secs.length-1?secs[idx+1].id:null};
 }
 function chgFont(d){fontSize=Math.min(64,Math.max(28,fontSize+d));localStorage.setItem("fontSize30",fontSize);
  document.querySelectorAll(".arabic").forEach(e=>e.style.fontSize=fontSize+"px");const l=$("fontLbl");if(l)l.textContent=fontSize+"px";}
 function toggleTrans(){showTrans=!showTrans;document.querySelectorAll(".trans").forEach(e=>e.style.display=showTrans?"":"none");
- $("transBtn").classList.toggle("on",showTrans);}
+ const tb=$("transBtn");if(tb)tb.classList.toggle("on",showTrans);
+ const bb=$("barTransBtn");if(bb){bb.classList.toggle("on",showTrans);bb.setAttribute("aria-pressed",showTrans);}}
 function copySection(id){const s=DATA.find(x=>String(x.id)===String(id));
  const text=s.title+"\n\n"+s.arabic+(s.body?"\n\n"+s.body:"")+"\n\nTerjemahan:\n"+s.translation;
  if(window.AndroidBridge&&AndroidBridge.copyText){AndroidBridge.copyText(text);toast("Teks tersalin");}
@@ -209,7 +220,7 @@ function renderCalcMenu(){view={name:"calcMenu"};$("headTitle").textContent="Kal
  $("app").innerHTML=`<button class="card" onclick="renderZakat()"><b>Kalkulator Zakat</b><span>Mal, penghasilan, perdagangan, pertanian, peternakan, fitrah, rikaz</span></button>
  <button class="card" onclick="renderFaraid()"><b>Kalkulator Waris / Faraid</b><span>Pembagian waris mazhab Syafi'i</span></button>
  <div class="note">Hasil kalkulator adalah perhitungan bantu. Untuk kasus nyata, konfirmasikan kepada ulama, KUA, atau pengadilan agama setempat.</div>`;
- bar([{label:"‹ Menu utama",fn:renderMenu}]);}
+ bar([{label:"Menu utama",icon:"home",fn:renderMenu}]);}
 const ASNAF="8 asnaf penerima zakat (QS At-Taubah 60): fakir, miskin, amil, muallaf, riqab (memerdekakan budak), gharim (berutang), fi sabilillah, dan ibnu sabil.";
 function num(id){return parseFloat(String($(id)?.value||"0").replace(/[^\d.,-]/g,"").replace(/\./g,"").replace(",","."))||0;}
 function renderZakat(){view={name:"calc"};$("headTitle").textContent="Kalkulator Zakat";window.scrollTo(0,0);
@@ -227,7 +238,7 @@ function renderZakat(){view={name:"calc"};$("headTitle").textContent="Kalkulator
  <div id="zBody"></div>
  <button class="btn" onclick="calcZakat()">Hitung zakat</button>
  <div id="zOut"></div><div class="note">${ASNAF}</div>`;
- bar([{label:"‹ Kembali",fn:renderCalcMenu}]);zFields();}
+ bar([{label:"Kembali",icon:"home",fn:renderCalcMenu}]);zFields();}
 function zFields(){const t=$("zType").value;let h="";
  if(t==="mal")h=`<label>Total harta (uang, tabungan, emas/perak dinilai Rp, dikurangi utang jatuh tempo)</label><input type="number" id="zAmt" placeholder="mis. 150000000">
  <small>Syarat: milik penuh, mencapai nisab 85 gram emas, dan haul 1 tahun hijriah. Kadar 2,5%.</small>`;
@@ -409,7 +420,7 @@ function renderFaraid(){view={name:"calc"};$("headTitle").textContent="Kalkulato
  <button class="btn" onclick="calcFaraid()">Hitung pembagian</button>
  <div id="fOut"></div>
  <div class="note">Perhitungan mazhab Syafi'i untuk ahli waris yang tercantum. Kasus khusus (kakek bersama saudara, ahli waris lain seperti paman/keponakan, wasiat kepada ahli waris, harta bersama suami-istri) konfirmasikan kepada ulama/KUA/pengadilan agama.</div>`;
- bar([{label:"‹ Kembali",fn:renderCalcMenu}]);}
+ bar([{label:"Kembali",icon:"home",fn:renderCalcMenu}]);}
 function calcFaraid(){
  const harta=num("fHarta"),jenazah=num("fJenazah"),utang=num("fUtang");
  let sisaAwal=harta-jenazah-utang;
