@@ -1,6 +1,6 @@
 # Doa dan Harapan
 
-Dokumentasi diperbarui 28 Desember 2026.
+Dokumentasi diperbarui 31 Desember 2026.
 
 Doa dan Harapan adalah kumpulan bacaan doa, sholawat, wirid, dan panduan
 praktis untuk dibaca di HP. Isinya sama di versi link hanya-baca dan aplikasi
@@ -8,8 +8,11 @@ Android (APK), ditambah Kalkulator Syariah (zakat dan faraid/waris).
 
 ## Keadaan terbaru
 
-- **155 bagian** bacaan (sebelumnya 161; kelompok Fiqih Praktis 6 bagian
-  dihapus atas arahan Kang 28 Desember 2026). Kalkulator Syariah tetap ada.
+- **169 bagian** bacaan (sebelumnya 155; kelompok **Janazah 14 bagian**
+  ditambahkan atas arahan Kang 31 Desember 2026: kewajiban janazah,
+  sakaratul maut, memandikan, mengkafani, menyolati, membuat kuburan,
+  membawa dan menguburkan, talqin, doa setelah pemakaman, ta'ziyah dan
+  ziarah kubur, lengkap dengan dalil ringkas berujukan). Kalkulator Syariah tetap ada.
 - **Sholawat Muabbad menjadi 1 bacaan utuh** dari basmalah sampai penutup;
   keterangan pembukanya tetap tampil di daftar isi. Inilah sebab total turun
   dari 164 menjadi 161.
@@ -37,7 +40,7 @@ Android (APK), ditambah Kalkulator Syariah (zakat dan faraid/waris).
   menu Mahalul Qiyam berisi pilihan versi Al-Barzanji, Diba', dan
   Simtudduror, dengan Thola'al Badru sebagai pilihan terpisah di dalamnya.
 
-## Isi 155 bagian
+## Isi 169 bagian
 
 | Kelompok | Bagian |
 |---|---:|
@@ -46,12 +49,13 @@ Android (APK), ditambah Kalkulator Syariah (zakat dan faraid/waris).
 | Fasholatan | 25 |
 | Istighotsah Ahad Legi | 8 |
 | Istighotsah Musabbi'at | 13 |
+| Janazah | 14 |
 | Khulashoh | 7 |
 | Kitab Al-Hikam | 28 |
 | Sholawat Muabbad | 1 |
 | Tarekat Syathariyah | 5 |
 | Ziarah | 10 |
-| **Total** | **155** |
+| **Total** | **169** |
 
 Catatan isi yang masih terbuka:
 
@@ -90,7 +94,7 @@ jadi setiap perubahan harus disamakan ke semuanya:
 1. **Versi link hanya-baca** `doa-dan-harapan-2`. Link publik masih
    menampilkan versi sebelumnya sampai Kang membuka **Share link →
    Sync updates**; jangan disebar sebagai versi terbaru sebelum sync.
-2. **Backup spreadsheet** “Backup Doa dan Harapan” (155 baris data).
+2. **Backup spreadsheet** “Backup Doa dan Harapan” (169 baris data).
 3. **APK Android** dari proyek ini.
 4. **Repo GitHub** `yth-my/APP-DOA-HARAPAN` (teks proyek).
 
@@ -99,32 +103,32 @@ dibuat ulang tanpa diminta.
 
 ## Aplikasi Android (APK)
 
-- Package `id.edunusa.doaharapan`, versionName **1.14** (versionCode 15),
+- Package `id.edunusa.doaharapan`, versionName **1.15** (versionCode 16),
   minSdk 24, targetSdk 34.
 - Offline penuh, tanpa izin apa pun (tidak ada izin INTERNET).
 - Satu Activity + WebView (`src/id/edunusa/doaharapan/MainActivity.java`),
   tombol Back HP bertingkat lewat `window.handleBack()`, jembatan salin teks.
 - Ikon dua tangan menengadah embos keemasan di hijau tua.
 
-### Status APK v1.14
+### Status APK v1.15
 
-APK v1.14 (155 bagian, tanpa Fiqih Praktis, gesture geser ala mushaf:
+APK v1.15 (169 bagian termasuk Janazah 14 bagian, tanpa Fiqih Praktis, gesture geser ala mushaf:
 geser kanan = Berikutnya, geser kiri = Sebelumnya; bar bawah halaman
 bacaan 4 tombol ikon sejajar: Home, Sebelumnya, Berikutnya, Terjemah) ditandatangani dengan
 keystore baru yang sama dengan v1.11/v1.12, sehingga bisa dipasang menimpa
 v1.11/v1.12. Bila HP
 masih memakai v1.10 (keystore lama), v1.10 harus dihapus dulu sebelum
-memasang v1.11–v1.14. Password keystore baru hanya ada di file lokal
+memasang v1.11–v1.15. Password keystore baru hanya ada di file lokal
 `.keystore-pass` (ter-.gitignore); jangan dikirim lewat chat atau repo.
 
-APK v1.14 belum teruji di HP fisik Kang.
+APK v1.15 belum teruji di HP fisik Kang.
 
 ## Isi proyek
 
 - `assets/index.html` — seluruh UI + logika (menu abjad, bacaan per bagian,
   pencarian, mode gelap/terang, penanda terakhir dibaca, nun iwadh otomatis,
   kalkulator zakat & faraid).
-- `assets/data.js` — data 155 bagian yang dimuat aplikasi.
+- `assets/data.js` — data 169 bagian yang dimuat aplikasi.
 - `sections-raw.json` — sumber mentah 155 bagian.
 - `assets/LPMQ-IsepMisbah.woff2` — font Arab utama semua bacaan.
 - `assets/AmiriQuran.ttf` — font Arab cadangan.
